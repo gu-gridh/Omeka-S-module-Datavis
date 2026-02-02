@@ -24,6 +24,8 @@ class ColumnChart implements DiagramTypeInterface
             'margin_bottom' => 100,
             'margin_left' => 60,
             'order' => 'value_asc',
+            'x_axis_label' => '',
+            'y_axis_label' => '',
             'color_fill' => '#69b3a2',
         ];
 
@@ -120,6 +122,29 @@ class ColumnChart implements DiagramTypeInterface
             'attributes' => [
                 'value' => $defaults['order'],
                 'required' => true,
+            ],
+        ]);
+        $fieldset->add([
+            'type' => Element\Text::class,
+            'name' => 'x_axis_label',
+            'options' => [
+                'label' => 'X-axis label', // @translate
+            ],
+            'attributes' => [
+                'value' => $defaults['x_axis_label'],
+                'required' => false,
+            ],
+        ]);
+        
+        $fieldset->add([
+            'type' => Element\Text::class,
+            'name' => 'y_axis_label',
+            'options' => [
+                'label' => 'Y-axis label', // @translate
+            ],
+            'attributes' => [
+                'value' => $defaults['y_axis_label'],
+                'required' => false,
             ],
         ]);
         $fieldset->add([

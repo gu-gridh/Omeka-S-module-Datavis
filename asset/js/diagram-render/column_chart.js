@@ -81,6 +81,30 @@ Datavis.addDiagramType('column_chart', (div, dataset, datasetData, diagramData, 
         .style('font-size', '14px')
         .call(d3.axisLeft(y));
 
+    const xAxisLabel = (diagramData.x_axis_label ?? '').trim();
+    const yAxisLabel = (diagramData.y_axis_label ?? '').trim();
+        
+    if (xAxisLabel) {
+        svg.append('text')
+            .attr('class', 'axis-title axis-title-x')
+            .attr('x', width / 2)
+            .attr('y', height + margin.bottom - 10)
+            .attr('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .text(xAxisLabel);
+    }
+        
+    if (yAxisLabel) {
+        svg.append('text')
+            .attr('class', 'axis-title axis-title-y')
+            .attr('transform', 'rotate(-90)')
+            .attr('x', -height / 2)
+            .attr('y', -margin.left + 15)
+            .attr('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .text(yAxisLabel);
+    }
+
     // Add the tooltip div.
     const tooltip = d3.select(div)
         .append('div')
