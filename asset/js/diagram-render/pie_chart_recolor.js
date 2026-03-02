@@ -6,7 +6,6 @@ const recolorPieChart = () => {
         '#6c859e',
         '#004166',
         '#3d4b59',
-        '#d1e6f6',
         '#c3a997'
     ];
 

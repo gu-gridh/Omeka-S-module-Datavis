@@ -78,7 +78,7 @@ class Datavis extends AbstractBlockLayout
             return; // The visualization is invalid. Do nothing.
         }
         return sprintf(
-            '<h3>%s</h3><p>%s</p>%s',
+            '<h2>%s</h2><p>%s</p>%s',
             $vis->title(),
             $vis->description(),
             $vis->diagram($view, $blockData)
